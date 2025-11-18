@@ -20,19 +20,16 @@ export default function SearchInput() {
   const [selectedCity, setSelectedCity] = useState<ICitySearch | null>(null);
 
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
 
   const [city, setCity] = useState<string>("");
 
   // Fetch city list
   useEffect(() => {
     async function fetchCityList() {
-      setLoading(true);
       setError(null);
 
       if (!city) {
         setCityData([]);
-        setLoading(false);
         return;
       }
 
@@ -48,8 +45,6 @@ export default function SearchInput() {
       } catch {
         setError("Failed to fetch city data.");
         setCityData([]);
-      } finally {
-        setLoading(false);
       }
     }
 
@@ -60,7 +55,7 @@ export default function SearchInput() {
   return (
     <div className="max-w-4xl mx-auto p-6 sm:p-8  bg-linear-to-br ">
       <h2 className="text-3xl sm:text-4xl font-light text-center text-gray-800 mb-2">
-       <span className="text-violet-700 font-extrabold">MH</span> Weather App
+        <span className="text-violet-700 font-extrabold">MH</span> Weather App
       </h2>
 
       <div className="card flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -73,7 +68,9 @@ export default function SearchInput() {
           editable
           placeholder="Search & Select a City"
           className="w-full md:w-72"
-          onInput={(e) => setCity(e.target?.value)} // for typing search
+          onInput={(e: React.FormEvent<HTMLInputElement>) =>
+            setCity(e.currentTarget.value)
+          } // for typing search
         />
 
         {/* Select Button */}

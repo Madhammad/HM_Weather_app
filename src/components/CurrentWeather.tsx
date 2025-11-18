@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type JSX } from "react"
 import useUserLocation from "../hook/useUserLocation"
 import { currtentWeather } from "../api/getweather"
 import { 
@@ -13,8 +13,7 @@ import {
   CloudRain,
   CloudSnow,
   CloudDrizzle,
-  AlertCircle,
-  CloudOff
+  
 } from "lucide-react"
 
 // Type definitions for the weather API response
@@ -219,7 +218,7 @@ export default function CurrentWeather() {
   );
 }
 
-function WeatherCard({ icon, title, value }: { icon: tSX.Element; title: string; value: string | number }) {
+function WeatherCard({ icon, title, value }: { icon: JSX.Element; title: string; value: string | number }) {
   return (
     <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
       {icon}

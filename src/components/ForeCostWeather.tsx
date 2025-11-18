@@ -1,24 +1,18 @@
-import React, { useEffect, useState } from "react";
 import {
   Sun,
   Moon,
   Cloud,
   CloudRain,
-  CloudSnow,
-  CloudDrizzle,
-  CloudLightning,
   Eye,
   Wind,
   Thermometer,
   Droplets,
-  Gauge,
   Clock,
   MapPin,
-  CloudOff,
   AlertCircle,
   CloudOffIcon,
 } from "lucide-react";
-import { forecastWeather } from "../api/getweather";
+import { useState } from "react";
 
 // Types for the weather data
 interface WeatherCondition {
@@ -140,16 +134,14 @@ interface WeatherResponse {
   };
 }
 
-
-
 export default function ForecastWeather({
   weatherData,
   loading,
   error,
 }: {
-  weatherData: WeatherResponse;
+  weatherData: WeatherResponse | null;
   loading: boolean;
-  errror: string;
+  error: string | null;
 }) {
   const [selectedDay, setSelectedDay] = useState<number>(0);
 
@@ -239,7 +231,7 @@ export default function ForecastWeather({
           <button
             key={day.date_epoch}
             onClick={() => setSelectedDay(index)}
-            className={`flex flex-col items-center p-3 rounded-xl border transition-all flex-shrink-0 min-w-4 ${
+            className={`flex flex-col items-center p-3 rounded-xl border transition-all shrink-0 min-w-4 ${
               selectedDay === index
                 ? "bg-blue-50 border-blue-500 text-blue-700 shadow-sm"
                 : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
@@ -338,7 +330,7 @@ export default function ForecastWeather({
       </div>
 
       {/* Sunrise & Sunset */}
-      <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-6 text-white">
+      <div className="bg-linear-to-r from-blue-500 to-purple-600 rounded-xl p-6 text-white">
         <h3 className="text-lg font-semibold mb-4 flex items-center">
           <Sun className="w-5 h-5 mr-2" />
           Sun & Moon

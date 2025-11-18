@@ -8,7 +8,7 @@ import useUserLocation from "../hook/useUserLocation";
 import { forecastWeather, hourlyWeather } from "../api/getweather";
 
 export default function Home() {
-  const [weatherData, setWeatherData] = useState<WeatherResponse | null>(null);
+  const [weatherData, setWeatherData] = useState<WeatherResponse | null >(null);
   const [forcostweatherData, setforcostWeatherData] =
     useState<WeatherResponse | null>(null);
   const [error, setError] = useState<string | null>(null);

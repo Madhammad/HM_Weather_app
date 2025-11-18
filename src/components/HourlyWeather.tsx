@@ -149,11 +149,10 @@ export default function HourlyWeather({
   loading,
   error,
 }: {
-  weatherData: WeatherResponse;
+  weatherData: WeatherResponse | null;
   loading: boolean;
-  error: string;
+  error: string | null;
 }) {
- 
   const formatTime = (timeString: string) => {
     const date = new Date(timeString);
     return date.toLocaleTimeString("en-US", {
